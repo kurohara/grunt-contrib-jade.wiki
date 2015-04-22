@@ -66,3 +66,8 @@ Regards.
                +-mixins.jade  
 
       
+## Emerged problem
+After I committed the changes above, I found this can't work correctly with newer version of jade(1.9.2).  
+In concrete, all attributes written in .jade disappeared !.  
+I'm now trying to fix this problem by modifying jade-php module, see https://github.com/kurohara/jade-php.  
+Currently, my fork is barely working,,,I think...  
