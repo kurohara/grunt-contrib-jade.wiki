@@ -66,8 +66,59 @@ Regards.
                +-mixins.jade  
 
       
-## Emerged problem
-After I committed the changes above, I found this can't work correctly with newer version of jade(1.9.2).  
+## Emerged problems
+* After I committed the changes above, I found this can't work correctly with newer version of jade(1.9.2).  
 In concrete, all attributes written in .jade disappeared !.  
 I'm now trying to fix this problem by modifying jade-php module, see https://github.com/kurohara/jade-php.  
 Currently, my fork is barely working,,,I think...  
+* With using https://github.com/kurohara/jade-php, mixin works, include works, relative path works, but using mixins with php scripting seems doesn't work.
+
+        include inc/mixin.jade
+        
+        doctype html
+        +phtml
+        +pbody
+          - foreach ($this->list as $list):
+            li!= $list
+              div($list)
+          - endforeach
+        +cbody
+        +chtml
+
+This doesn't work, produces:
+
+        
+        <!--/*-->
+        <!-- *-->
+        <!-- */--><!DOCTYPE html><html <?php language_attributes(); ?>><body <?php body_class(); ?>></body></html>
+
+but the following works:
+
+        html(language='en')
+          body
+            - foreach ($this->list as $list):
+              li!= $list
+                div($list)
+            - endforeach
+            div(pair="test")
+              | testtest
+            div("test")
+              | testtest
+            div(_pair=$test)
+              | testtest
+            div(class=$test)
+              | testtest
+
+above source produces:
+
+
+        <html language="en">
+          <body><?php foreach ($this->list as $list): ?>
+            <li><?php echo $list; ?>
+              <div $list="$list"></div></li><?php endforeach ?>
+            <div pair="test">testtest</div>
+            <div test="test">testtest</div>
+            <div _pair="<?php echo htmlspecialchars($test, ENT_QUOTES, 'UTF-8'); ?>">testtest </div>
+            <div class="<?php echo htmlspecialchars($test, ENT_QUOTES, 'UTF-8'); ?>">testtest </div>
+          </body>
+        </html>
