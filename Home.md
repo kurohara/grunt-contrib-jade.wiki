@@ -30,7 +30,7 @@ Regards.
           jade: {  
             compile: {  
               options: {  
-                languageaddon: [ 'jade-php' ],  
+                languageaddon: [ 'jade-php' ],  // setting this option make 'jade-php' attached to jade language.
                 client: false,  
                 pretty: true,  
                 basedir: path.join(path.resolve('.'), 'jade/')  
@@ -44,7 +44,10 @@ Regards.
               } ]  
             }  
           }  
-        }
+          ...
+          grunt.loadNpmTasks('grunt-contrib-jade');
+        }  
+
   in the example above, my working directory is organized like:   
 
         top  
