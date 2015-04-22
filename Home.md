@@ -22,31 +22,35 @@ Regards.
 3. modify your Gruntfile.js like  
    (add 'languageaddon' property to your 'jade' options, not 'jadephp' options)  
 
-        grunt.initConfig({
-        ...
+        module.exports = function(grunt) {
+          ...
           var path = require('path');  
-          ...  
-          ...  
-          jade: {  
-            compile: {  
-              options: {  
-                languageaddon: [ 'jade-php' ],  // setting this option make 'jade-php' attached to jade language.
-                client: false,  
-                pretty: true,  
-                basedir: path.join(path.resolve('.'), 'jade/')  
-              },  
-              files: [ {  
-                expand: true,  
-                cwd: path.join(path.resolve('.'), 'jade/'),  
-                src: ['*.jade'],  
-                dest: path.resolve('.'),  
-                ext: '.php',  
-              } ]  
+
+          grunt.initConfig({
+            ...  
+            ...  
+            jade: {  
+              compile: {  
+                options: {  
+                  languageaddon: [ 'jade-php' ],  // setting this option make 'jade-php' attached to jade language.
+                  client: false,  
+                  pretty: true,  
+                  basedir: path.join(path.resolve('.'), 'jade/')  
+                },  
+                files: [ {  
+                  expand: true,  
+                  cwd: path.join(path.resolve('.'), 'jade/'),  
+                  src: ['*.jade'],  
+                  dest: path.resolve('.'),  
+                  ext: '.php',  
+                } ]  
+              }  
             }  
-          }  
+          });  
           ...
           grunt.loadNpmTasks('grunt-contrib-jade');
-        }  
+          ...
+        }
 
   in the example above, my working directory is organized like:   
 
