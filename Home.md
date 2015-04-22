@@ -12,7 +12,7 @@ Though looked for the solution, no good result, so I decided to make solution by
 
 2. checkout this repository under your 'node_modules' directory.  
 
-        git clone url_of_this_repository
+        git clone https://github.com/kurohara/grunt-contrib-jade.git
 
 3. modify your Gruntfile.js like  
    (add 'languageaddon' property to your 'jade' options, not 'jadephp' options)  
