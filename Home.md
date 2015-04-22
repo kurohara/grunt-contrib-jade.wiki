@@ -20,7 +20,7 @@ Regards.
         git clone https://github.com/kurohara/grunt-contrib-jade.git
 
 3. modify your Gruntfile.js like  
-   (add 'languageaddon' property to your 'jade' options, not 'jadephp' options)  
+   (add 'modifiers' property to your 'jade' options, not 'jadephp' options)  
 
         module.exports = function(grunt) {
           ...
@@ -32,7 +32,7 @@ Regards.
             jade: {  
               compile: {  
                 options: {  
-                  languageaddon: [ 'jade-php' ],  // setting this option make 'jade-php' attached to jade language.
+                  modifiers: [ 'jade-php' ],  // setting this option make 'jade-php' attached to jade language.
                   client: false,  
                   pretty: true,  
                   basedir: path.join(path.resolve('.'), 'jade/')  
