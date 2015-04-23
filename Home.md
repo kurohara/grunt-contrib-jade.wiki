@@ -71,54 +71,42 @@ Regards.
 In concrete, all attributes written in .jade disappeared !.  
 I'm now trying to fix this problem by modifying jade-php module, see https://github.com/kurohara/jade-php.  
 Currently, my fork is barely working,,,I think...  
-* With using https://github.com/kurohara/jade-php, mixin works, include works, relative path works, but using mixins with php scripting seems doesn't work.
+
+## My sample(Using [my fork of jade-php](https://github.com/kurohara/jade-php))
+jade/inc/mixin.jade  
+
+        mixin phtml(attr)
+          <html <?php language_attributes(); ?>>
+        
+        mixin pbody(attr)
+          <body <?php body_class(); ?>>
+        
+        mixin chtml()
+          </html>
+
+        mixin cbody()
+          </body>
+
+jade/dummy.jade  
 
         include inc/mixin.jade
         
         doctype html
         +phtml
         +pbody
-          - foreach ($this->list as $list):
-            li!= $list
-              div($list)
-          - endforeach
+        - foreach ($this->list as $list):
+          li!= $list
+            div(list!=$list)
+        - endforeach
         +cbody
         +chtml
 
-This doesn't work, produces:
+above code produces:  
 
-        
-        <!--/*-->
-        <!-- *-->
-        <!-- */--><!DOCTYPE html><html <?php language_attributes(); ?>><body <?php body_class(); ?>></body></html>
+        <!DOCTYPE html><html <?php language_attributes(); ?>><body <?php body_class(); ?>>
+        <?php foreach ($this->list as $list): ?>
+        <li>
+          <div list="<?php echo $list; ?>"></div></li>
+        <?php endforeach ?></body></html>
 
-but the following works:
-
-        html(language='en')
-          body
-            - foreach ($this->list as $list):
-              li!= $list
-                div($list)
-            - endforeach
-            div(pair="test")
-              | testtest
-            div("test")
-              | testtest
-            div(_pair=$test)
-              | testtest
-            div(class=$test)
-              | testtest
-
-above source produces:
-
-
-        <html language="en">
-          <body><?php foreach ($this->list as $list): ?>
-            <li><?php echo $list; ?>
-              <div $list="$list"></div></li><?php endforeach ?>
-            <div pair="test">testtest</div>
-            <div test="test">testtest</div>
-            <div _pair="<?php echo htmlspecialchars($test, ENT_QUOTES, 'UTF-8'); ?>">testtest </div>
-            <div class="<?php echo htmlspecialchars($test, ENT_QUOTES, 'UTF-8'); ?>">testtest </div>
-          </body>
-        </html>
+it seems "li!= $list" is not working...  
