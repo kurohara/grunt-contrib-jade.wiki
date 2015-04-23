@@ -13,11 +13,19 @@ Regards.
 
 1. install 'jade-php' into your working directory.  
 
-        npm install jade-php --save-dev
+        npm install jade-php --save-dev  
+
+  or,  checkout my fork of jade-php into your node_modules directory..  
+
+        cd node_modules
+        git clone https://github.com/kurohara/jade-php 
+        cd jade-php;npm install
 
 2. checkout this repository under your 'node_modules' directory.  
 
+        cd node_modules
         git clone https://github.com/kurohara/grunt-contrib-jade.git
+        cd grunt-contrib-jade;npm install
 
 3. modify your Gruntfile.js like  
    (add 'modifiers' property to your 'jade' options, not 'jadephp' options)  
@@ -95,7 +103,8 @@ jade/dummy.jade
         +phtml
         +pbody
         - foreach ($this->list as $list):
-          li!= $list
+          li
+            != $list
             div(list!=$list)
         - endforeach
         +cbody
@@ -106,7 +115,8 @@ above code produces:
         <!DOCTYPE html><html <?php language_attributes(); ?>><body <?php body_class(); ?>>
         <?php foreach ($this->list as $list): ?>
         <li>
-          <div list="<?php echo $list; ?>"></div></li>
+          <?php echo $list; ?>
+          <div list="<?php echo $list; ?>"></div>
+        </li>  
         <?php endforeach ?></body></html>
 
-it seems "li!= $list" is not working...  
