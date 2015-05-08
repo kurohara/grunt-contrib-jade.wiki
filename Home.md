@@ -11,21 +11,13 @@ Regards.
 
 ##How to:  
 
-1. install 'jade-php' into your working directory.  
+1. install 'jade-php' into your working directory from my github repository.  
 
-        npm install jade-php --save-dev  
+        npm install kurohara/jade-php --save-dev  
 
-  or,  checkout my fork of jade-php into your node_modules directory..  
+2. install 'grunt-contrib-jade' into your working directory from my github repository.
 
-        cd node_modules
-        git clone https://github.com/kurohara/jade-php 
-        cd jade-php;npm install
-
-2. checkout this repository under your 'node_modules' directory.  
-
-        cd node_modules
-        git clone https://github.com/kurohara/grunt-contrib-jade.git
-        cd grunt-contrib-jade;npm install
+        npm install kuroahra/grunt-contrib-jade --save-dev  
 
 3. modify your Gruntfile.js like  
    (add 'modifiers' property to your 'jade' options, not 'jadephp' options)  
