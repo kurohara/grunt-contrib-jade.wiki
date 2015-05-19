@@ -1,5 +1,9 @@
 ## Welcome to the grunt-contrib-jade(Kurohara's fork) wiki!
 
+**_This project is now closing, because of my modification became too large, I'm moving the result of this to new project([jade4php](https://github.com/kurohara/jade4php), [grunt-jade-mod](https://github.com/kurohara/grunt-jade-mod), [jade-mod-cli](https://github.com/kurohara/jade-mod-cli)), please refer to there if interested in._**
+
+***
+
 I am new to jade/grunt/nodejs.  
 Recently, I tried to use jade-php and grunt-jade-php for my Wordpress template, then I found I can't use 'include' ability of jade language.  
 Though looked for the solution, no good result, so I decided to make solution by myself.  
